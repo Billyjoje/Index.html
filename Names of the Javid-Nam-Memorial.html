@@ -1,0 +1,1371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A memorial directory preserving the names of people killed in Iran, with province-by-province links to the Javid-Nam archive.">
+  <title>Javid-Nam | Everlasting Names</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+
+  <style>
+    :root {
+      --navy: #071225;
+      --navy-soft: #0d1a32;
+      --cobalt: #315efb;
+      --cobalt-light: #7090ff;
+      --ivory: #f6f3ec;
+      --paper: #fffdf8;
+      --ink: #14213d;
+      --muted: #697386;
+      --line: rgba(20, 33, 61, 0.12);
+      --white-line: rgba(255,255,255,0.14);
+      --gold: #d7ae62;
+      --shadow: 0 18px 50px rgba(7, 18, 37, 0.12);
+      --radius: 22px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: "DM Sans", sans-serif;
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    button,
+    a {
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .announcement {
+      padding: 9px 20px;
+      color: #dbe3ff;
+      background: #020916;
+      border-bottom: 1px solid var(--white-line);
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-align: center;
+      text-transform: uppercase;
+    }
+
+    .nav {
+      position: absolute;
+      z-index: 20;
+      top: 39px;
+      right: 0;
+      left: 0;
+      display: flex;
+      width: min(1180px, calc(100% - 40px));
+      min-height: 72px;
+      margin: auto;
+      align-items: center;
+      justify-content: space-between;
+      color: white;
+      border-bottom: 1px solid var(--white-line);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      color: white;
+      text-decoration: none;
+    }
+
+    .brand-mark {
+      display: grid;
+      width: 38px;
+      height: 38px;
+      place-items: center;
+      border: 1px solid rgba(255,255,255,0.35);
+      border-radius: 50%;
+      background: rgba(255,255,255,0.08);
+    }
+
+    .brand-mark svg {
+      width: 21px;
+      height: 21px;
+    }
+
+    .brand-name {
+      display: block;
+      font-family: "DM Serif Display", serif;
+      font-size: 21px;
+      line-height: 1;
+    }
+
+    .brand-translation {
+      display: block;
+      margin-top: 4px;
+      color: rgba(255,255,255,0.62);
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .nav-links a {
+      color: rgba(255,255,255,0.78);
+      font-size: 14px;
+      text-decoration: none;
+      transition: color 180ms ease;
+    }
+
+    .nav-links a:hover {
+      color: white;
+    }
+
+    .nav-links .nav-cta {
+      padding: 10px 16px;
+      color: white;
+      border: 1px solid rgba(255,255,255,0.32);
+      border-radius: 999px;
+      background: rgba(255,255,255,0.08);
+    }
+
+    .menu-button {
+      display: none;
+      width: 42px;
+      height: 42px;
+      padding: 0;
+      color: white;
+      border: 1px solid rgba(255,255,255,0.25);
+      border-radius: 12px;
+      background: rgba(255,255,255,0.08);
+      cursor: pointer;
+    }
+
+    .menu-button svg {
+      width: 21px;
+      height: 21px;
+    }
+
+    .hero {
+      position: relative;
+      min-height: 700px;
+      overflow: hidden;
+      color: white;
+      background:
+        radial-gradient(circle at 72% 42%, rgba(49,94,251,0.36), transparent 30%),
+        linear-gradient(135deg, #061023 0%, #091833 55%, #0d2254 100%);
+    }
+
+    .hero::before {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+      background-size: 52px 52px;
+      content: "";
+      mask-image: linear-gradient(to bottom, transparent, black 20%, black 80%, transparent);
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      width: min(1180px, calc(100% - 40px));
+      min-height: 700px;
+      margin: auto;
+      padding: 135px 0 45px;
+      grid-template-columns: 1.05fr 0.95fr;
+      align-items: center;
+      gap: 70px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      margin-bottom: 18px;
+      align-items: center;
+      gap: 10px;
+      color: #aebeff;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.17em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      width: 30px;
+      height: 1px;
+      background: var(--cobalt-light);
+      content: "";
+    }
+
+    h1,
+    h2,
+    h3,
+    p {
+      margin-top: 0;
+    }
+
+    h1 {
+      max-width: 700px;
+      margin-bottom: 20px;
+      font-family: "DM Serif Display", serif;
+      font-size: clamp(48px, 6.5vw, 84px);
+      font-weight: 400;
+      letter-spacing: -0.035em;
+      line-height: 0.97;
+    }
+
+    .hero-copy > p {
+      max-width: 610px;
+      margin-bottom: 28px;
+      color: rgba(255,255,255,0.72);
+      font-size: 17px;
+      line-height: 1.7;
+    }
+
+    .actions {
+      display: flex;
+      margin-bottom: 25px;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .button {
+      display: inline-flex;
+      min-height: 50px;
+      padding: 0 21px;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform 180ms ease, background 180ms ease;
+    }
+
+    .button:hover {
+      transform: translateY(-2px);
+    }
+
+    .button-primary {
+      color: white;
+      background: var(--cobalt);
+      box-shadow: 0 12px 30px rgba(49,94,251,0.3);
+    }
+
+    .button-secondary {
+      color: white;
+      border: 1px solid rgba(255,255,255,0.24);
+      background: rgba(255,255,255,0.07);
+    }
+
+    .button svg {
+      width: 17px;
+      height: 17px;
+    }
+
+    .proof {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: rgba(255,255,255,0.64);
+      font-size: 13px;
+    }
+
+    .proof strong {
+      color: white;
+    }
+
+    .proof-dots {
+      display: flex;
+    }
+
+    .proof-dots span {
+      width: 22px;
+      height: 22px;
+      margin-left: -5px;
+      border: 2px solid var(--navy);
+      border-radius: 50%;
+      background: linear-gradient(135deg, #7793ff, #2d4fc7);
+    }
+
+    .proof-dots span:first-child {
+      margin-left: 0;
+    }
+
+    .memorial-visual {
+      position: relative;
+      display: grid;
+      min-height: 455px;
+      place-items: center;
+    }
+
+    .halo {
+      position: absolute;
+      width: 390px;
+      height: 390px;
+      border: 1px solid rgba(255,255,255,0.11);
+      border-radius: 50%;
+      box-shadow:
+        0 0 0 44px rgba(255,255,255,0.025),
+        0 0 0 90px rgba(255,255,255,0.018);
+    }
+
+    .flame-card {
+      position: relative;
+      display: flex;
+      width: 290px;
+      min-height: 365px;
+      padding: 37px 25px 28px;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(255,255,255,0.18);
+      border-radius: 145px 145px 28px 28px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.12), rgba(255,255,255,0.04));
+      box-shadow: 0 30px 80px rgba(0,0,0,0.28);
+      backdrop-filter: blur(12px);
+    }
+
+    .flame-card::after {
+      position: absolute;
+      right: 16px;
+      bottom: 16px;
+      left: 16px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+      content: "";
+    }
+
+    .flame {
+      width: 86px;
+      margin-bottom: 23px;
+      filter: drop-shadow(0 0 22px rgba(215,174,98,0.38));
+    }
+
+    .flame-card .number {
+      margin-bottom: 5px;
+      font-family: "DM Serif Display", serif;
+      font-size: 47px;
+      line-height: 1;
+    }
+
+    .flame-card .number-label {
+      color: rgba(255,255,255,0.58);
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .floating-note {
+      position: absolute;
+      right: 2px;
+      bottom: 32px;
+      width: 180px;
+      padding: 15px;
+      border: 1px solid rgba(255,255,255,0.17);
+      border-radius: 14px;
+      background: rgba(4,12,29,0.7);
+      box-shadow: 0 15px 35px rgba(0,0,0,0.22);
+      backdrop-filter: blur(12px);
+    }
+
+    .floating-note small {
+      display: block;
+      margin-bottom: 5px;
+      color: var(--cobalt-light);
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .floating-note span {
+      color: rgba(255,255,255,0.73);
+      font-family: "DM Serif Display", serif;
+      font-size: 17px;
+      line-height: 1.3;
+    }
+
+    .memory-strip {
+      color: white;
+      background: var(--cobalt);
+    }
+
+    .memory-strip-inner {
+      display: grid;
+      width: min(1180px, calc(100% - 40px));
+      margin: auto;
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .memory-stat {
+      padding: 24px 30px;
+      border-right: 1px solid rgba(255,255,255,0.2);
+    }
+
+    .memory-stat:first-child {
+      border-left: 1px solid rgba(255,255,255,0.2);
+    }
+
+    .memory-stat strong {
+      display: block;
+      margin-bottom: 2px;
+      font-family: "DM Serif Display", serif;
+      font-size: 28px;
+      font-weight: 400;
+    }
+
+    .memory-stat span {
+      color: rgba(255,255,255,0.7);
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .section {
+      padding: 95px 0;
+    }
+
+    .section-inner {
+      width: min(1120px, calc(100% - 40px));
+      margin: auto;
+    }
+
+    .section-heading {
+      display: grid;
+      margin-bottom: 42px;
+      grid-template-columns: 0.85fr 1.15fr;
+      gap: 75px;
+      align-items: end;
+    }
+
+    .section-heading h2 {
+      margin-bottom: 0;
+      font-family: "DM Serif Display", serif;
+      font-size: clamp(38px, 5vw, 60px);
+      font-weight: 400;
+      letter-spacing: -0.025em;
+      line-height: 1.05;
+    }
+
+    .section-heading p {
+      margin-bottom: 2px;
+      color: var(--muted);
+      font-size: 16px;
+    }
+
+    .context {
+      background: var(--ivory);
+    }
+
+    .context-card {
+      position: relative;
+      overflow: hidden;
+      padding: 43px 48px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: white;
+      box-shadow: var(--shadow);
+    }
+
+    .context-card::before {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      width: 5px;
+      background: var(--cobalt);
+      content: "";
+    }
+
+    .context-card blockquote {
+      margin: 0 0 22px;
+      color: #253451;
+      font-family: "DM Serif Display", serif;
+      font-size: clamp(22px, 3vw, 31px);
+      line-height: 1.45;
+    }
+
+    .context-card footer {
+      padding-top: 20px;
+      color: var(--muted);
+      border-top: 1px solid var(--line);
+      font-size: 13px;
+    }
+
+    .context-card footer strong {
+      color: var(--ink);
+    }
+
+    .editorial-note {
+      margin: 20px 0 0;
+      padding: 15px 18px;
+      color: #5d6674;
+      border: 1px solid #dfe4ee;
+      border-radius: 12px;
+      background: #f8faff;
+      font-size: 13px;
+    }
+
+    .directory {
+      background: white;
+    }
+
+    .directory-tools {
+      display: flex;
+      margin-bottom: 25px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .directory-tools p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .search-wrap {
+      position: relative;
+      width: min(100%, 340px);
+    }
+
+    .search-wrap svg {
+      position: absolute;
+      top: 50%;
+      left: 15px;
+      width: 18px;
+      height: 18px;
+      color: var(--muted);
+      transform: translateY(-50%);
+      pointer-events: none;
+    }
+
+    .search {
+      width: 100%;
+      height: 46px;
+      padding: 0 15px 0 44px;
+      color: var(--ink);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      outline: none;
+      background: #fafbfe;
+      font: inherit;
+      font-size: 14px;
+      transition: border-color 180ms ease, box-shadow 180ms ease;
+    }
+
+    .search:focus {
+      border-color: var(--cobalt);
+      box-shadow: 0 0 0 4px rgba(49,94,251,0.1);
+    }
+
+    .province-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .province-card {
+      position: relative;
+      display: flex;
+      min-height: 170px;
+      padding: 23px;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+      color: var(--ink);
+      border: 1px solid var(--line);
+      border-radius: 17px;
+      background: #fff;
+      text-decoration: none;
+      transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+    }
+
+    .province-card::after {
+      position: absolute;
+      top: -38px;
+      right: -38px;
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      background: rgba(49,94,251,0.055);
+      content: "";
+      transition: transform 180ms ease;
+    }
+
+    .province-card:hover {
+      border-color: rgba(49,94,251,0.45);
+      box-shadow: 0 15px 35px rgba(20,33,61,0.09);
+      transform: translateY(-4px);
+    }
+
+    .province-card:hover::after {
+      transform: scale(1.35);
+    }
+
+    .province-card .count {
+      color: var(--cobalt);
+      font-family: "DM Serif Display", serif;
+      font-size: 38px;
+      line-height: 1;
+    }
+
+    .province-card h3 {
+      margin: 0 0 5px;
+      font-size: 16px;
+    }
+
+    .province-card .view {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .province-card .view svg {
+      width: 14px;
+      height: 14px;
+      transition: transform 180ms ease;
+    }
+
+    .province-card:hover .view svg {
+      transform: translateX(3px);
+    }
+
+    .empty-message {
+      display: none;
+      padding: 35px;
+      color: var(--muted);
+      border: 1px dashed var(--line);
+      border-radius: 16px;
+      text-align: center;
+      grid-column: 1 / -1;
+    }
+
+    .closing {
+      padding: 86px 0;
+      color: white;
+      background: var(--navy);
+    }
+
+    .closing-inner {
+      display: grid;
+      width: min(1120px, calc(100% - 40px));
+      margin: auto;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 40px;
+    }
+
+    .closing h2 {
+      max-width: 720px;
+      margin-bottom: 12px;
+      font-family: "DM Serif Display", serif;
+      font-size: clamp(36px, 5vw, 59px);
+      font-weight: 400;
+      letter-spacing: -0.025em;
+      line-height: 1.06;
+    }
+
+    .closing p {
+      max-width: 680px;
+      margin: 0;
+      color: rgba(255,255,255,0.61);
+    }
+
+    .footer {
+      padding: 55px 0 30px;
+      color: white;
+      background: #030a17;
+    }
+
+    .footer-grid {
+      display: grid;
+      width: min(1120px, calc(100% - 40px));
+      margin: auto;
+      padding-bottom: 40px;
+      grid-template-columns: 1.5fr 0.75fr 0.75fr;
+      gap: 50px;
+      border-bottom: 1px solid var(--white-line);
+    }
+
+    .footer .brand {
+      margin-bottom: 17px;
+    }
+
+    .footer-description {
+      max-width: 440px;
+      color: rgba(255,255,255,0.53);
+      font-size: 13px;
+    }
+
+    .footer h3 {
+      margin-bottom: 15px;
+      color: rgba(255,255,255,0.42);
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .footer-links {
+      display: grid;
+      gap: 10px;
+    }
+
+    .footer-links a {
+      color: rgba(255,255,255,0.72);
+      font-size: 13px;
+      text-decoration: none;
+    }
+
+    .footer-links a:hover {
+      color: white;
+    }
+
+    .copyright {
+      display: flex;
+      width: min(1120px, calc(100% - 40px));
+      margin: auto;
+      padding-top: 25px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      color: rgba(255,255,255,0.38);
+      font-size: 11px;
+    }
+
+    @media (max-width: 900px) {
+      .nav-links {
+        position: absolute;
+        top: 72px;
+        right: 0;
+        left: 0;
+        display: none;
+        padding: 20px;
+        align-items: stretch;
+        flex-direction: column;
+        gap: 15px;
+        border: 1px solid var(--white-line);
+        border-radius: 16px;
+        background: rgba(3,10,23,0.98);
+        box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .menu-button {
+        display: grid;
+        place-items: center;
+      }
+
+      .hero {
+        min-height: auto;
+      }
+
+      .hero-inner {
+        min-height: auto;
+        padding-top: 150px;
+        grid-template-columns: 1fr 0.8fr;
+        gap: 25px;
+      }
+
+      h1 {
+        font-size: clamp(45px, 8vw, 67px);
+      }
+
+      .memorial-visual {
+        min-height: 390px;
+      }
+
+      .halo {
+        width: 300px;
+        height: 300px;
+      }
+
+      .flame-card {
+        width: 235px;
+        min-height: 310px;
+      }
+
+      .floating-note {
+        display: none;
+      }
+
+      .section-heading {
+        grid-template-columns: 1fr;
+        gap: 18px;
+      }
+
+      .province-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 650px) {
+      .announcement {
+        min-height: 32px;
+        padding: 7px 15px;
+        font-size: 9px;
+      }
+
+      .nav {
+        top: 32px;
+        width: calc(100% - 30px);
+        min-height: 62px;
+      }
+
+      .brand-name {
+        font-size: 18px;
+      }
+
+      .hero-inner {
+        width: calc(100% - 30px);
+        padding: 118px 0 28px;
+        grid-template-columns: 1fr;
+        gap: 9px;
+      }
+
+      h1 {
+        margin-bottom: 12px;
+        font-size: 45px;
+      }
+
+      .hero-copy > p {
+        margin-bottom: 18px;
+        font-size: 14px;
+        line-height: 1.55;
+      }
+
+      .eyebrow {
+        margin-bottom: 10px;
+        font-size: 10px;
+      }
+
+      .actions {
+        margin-bottom: 14px;
+      }
+
+      .button {
+        min-height: 44px;
+        padding: 0 16px;
+        font-size: 12px;
+      }
+
+      .proof {
+        font-size: 11px;
+      }
+
+      .memorial-visual {
+        min-height: 225px;
+      }
+
+      .halo {
+        width: 205px;
+        height: 205px;
+      }
+
+      .flame-card {
+        width: 168px;
+        min-height: 202px;
+        padding: 20px;
+        border-radius: 90px 90px 20px 20px;
+      }
+
+      .flame {
+        width: 48px;
+        margin-bottom: 10px;
+      }
+
+      .flame-card .number {
+        font-size: 31px;
+      }
+
+      .flame-card .number-label {
+        font-size: 8px;
+      }
+
+      .memory-strip-inner {
+        width: 100%;
+      }
+
+      .memory-stat {
+        padding: 17px 9px;
+        text-align: center;
+      }
+
+      .memory-stat:first-child {
+        border-left: 0;
+      }
+
+      .memory-stat:last-child {
+        border-right: 0;
+      }
+
+      .memory-stat strong {
+        font-size: 22px;
+      }
+
+      .memory-stat span {
+        font-size: 8px;
+      }
+
+      .section {
+        padding: 65px 0;
+      }
+
+      .section-inner {
+        width: calc(100% - 30px);
+      }
+
+      .context-card {
+        padding: 30px 25px;
+      }
+
+      .context-card blockquote {
+        font-size: 21px;
+      }
+
+      .directory-tools {
+        align-items: stretch;
+        flex-direction: column;
+      }
+
+      .search-wrap {
+        width: 100%;
+      }
+
+      .province-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .province-card {
+        min-height: 145px;
+      }
+
+      .closing-inner {
+        width: calc(100% - 30px);
+        grid-template-columns: 1fr;
+      }
+
+      .footer-grid {
+        width: calc(100% - 30px);
+        grid-template-columns: 1fr;
+      }
+
+      .copyright {
+        width: calc(100% - 30px);
+        align-items: flex-start;
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="announcement">
+    A memorial record dedicated to remembrance, dignity and truth
+  </div>
+
+  <header class="nav">
+    <a class="brand" href="#top" aria-label="Javid-Nam home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none">
+          <path d="M12 3C9.4 6.2 7.7 8.8 7.7 12.1a4.3 4.3 0 1 0 8.6 0C16.3 9.1 14.7 6.5 12 3Z" stroke="currentColor" stroke-width="1.5"/>
+          <path d="M12.1 10.1c-1.3 1.4-2 2.5-2 3.7a2 2 0 0 0 4 0c0-1.1-.7-2.3-2-3.7Z" fill="#D7AE62"/>
+        </svg>
+      </span>
+      <span>
+        <span class="brand-name">Javid-Nam</span>
+        <span class="brand-translation">Everlasting Names</span>
+      </span>
+    </a>
+
+    <nav class="nav-links" id="navigation" aria-label="Main navigation">
+      <a href="#context">Context</a>
+      <a href="#directory">Province directory</a>
+      <a href="#about">About the archive</a>
+      <a class="nav-cta" href="https://yarmahmoodi.com/namha/en/" target="_blank" rel="noopener noreferrer">Visit full archive</a>
+    </nav>
+
+    <button class="menu-button" id="menuButton" type="button" aria-label="Open navigation" aria-expanded="false">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+      </svg>
+    </button>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <span class="eyebrow">A living memorial</span>
+          <h1>One name is enough to remember.</h1>
+          <p>
+            Javid-Nam, meaning “everlasting names,” preserves the identities of people reported killed in Iran. Each record restores a human name to a history too often expressed only through numbers.
+          </p>
+
+          <div class="actions">
+            <a class="button button-primary" href="#directory">
+              Explore the directory
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="m9 18 6-6-6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+
+            <a class="button button-secondary" href="https://yarmahmoodi.com/namha/en/" target="_blank" rel="noopener noreferrer">
+              Open original archive
+            </a>
+          </div>
+
+          <div class="proof">
+            <span class="proof-dots" aria-hidden="true">
+              <span></span><span></span><span></span>
+            </span>
+            <span><strong>8,767 records</strong> across the nine province collections listed here</span>
+          </div>
+        </div>
+
+        <div class="memorial-visual" aria-label="A symbolic memorial flame">
+          <div class="halo" aria-hidden="true"></div>
+
+          <div class="flame-card">
+            <svg class="flame" viewBox="0 0 100 135" fill="none" aria-hidden="true">
+              <path d="M50 3C27 32 12 55 12 84c0 27 17 47 38 47s38-20 38-47C88 57 74 34 50 3Z" fill="url(#flameOuter)"/>
+              <path d="M51 48C39 63 32 75 32 90c0 14 8 25 19 25s19-11 19-25c0-14-7-27-19-42Z" fill="url(#flameInner)"/>
+              <defs>
+                <linearGradient id="flameOuter" x1="50" y1="3" x2="50" y2="131" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#F4D99F"/>
+                  <stop offset="0.48" stop-color="#D7AE62"/>
+                  <stop offset="1" stop-color="#836124"/>
+                </linearGradient>
+                <linearGradient id="flameInner" x1="51" y1="48" x2="51" y2="115" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#FFF9E8"/>
+                  <stop offset="1" stop-color="#EAC56F"/>
+                </linearGradient>
+              </defs>
+            </svg>
+
+            <span class="number">8,767</span>
+            <span class="number-label">Names in listed collections</span>
+          </div>
+
+          <div class="floating-note" aria-hidden="true">
+            <small>Javid-Nam</small>
+            <span>May every name remain everlasting.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="memory-strip" aria-label="Memorial archive statistics">
+      <div class="memory-strip-inner">
+        <div class="memory-stat">
+          <strong>9</strong>
+          <span>Province collections</span>
+        </div>
+        <div class="memory-stat">
+          <strong>8,767</strong>
+          <span>Listed records</span>
+        </div>
+        <div class="memory-stat">
+          <strong>1 purpose</strong>
+          <span>Never forget</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section context" id="context">
+      <div class="section-inner">
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow" style="color:#315efb">Why these names matter</span>
+            <h2>The context behind this collection</h2>
+          </div>
+          <p>
+            The supplied source says the directory was assembled in response to a public challenge attributed to Iranian official Abbas Araqchi: to provide the name of someone killed.
+          </p>
+        </div>
+
+        <article class="context-card">
+          <blockquote>
+            “If someone could just name one of those who were killed, then I would accept that what they say about the dead is true.”
+          </blockquote>
+
+          <footer>
+            <strong>Statement attributed in the supplied source to Abbas Araqchi</strong>, reportedly made during an interview referred to there as an interview with “Tuckerson.”
+          </footer>
+
+          <p class="editorial-note">
+            Editorial note: This page presents the wording and attribution supplied with the memorial material. The quote, interview reference and wider casualty claims in that material have not been independently verified on this page.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section directory" id="directory">
+      <div class="section-inner">
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow" style="color:#315efb">Province directory</span>
+            <h2>Explore the names by province</h2>
+          </div>
+          <p>
+            Follow each link to the corresponding English-language province collection on the original Javid-Nam memorial website.
+          </p>
+        </div>
+
+        <div class="directory-tools">
+          <p>Showing nine province collections supplied with the memorial text.</p>
+
+          <label class="search-wrap">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="11" cy="11" r="6.5" stroke="currentColor" stroke-width="1.7"/>
+              <path d="m16 16 4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+            </svg>
+            <input class="search" id="provinceSearch" type="search" placeholder="Search provinces…" aria-label="Search provinces">
+          </label>
+        </div>
+
+        <div class="province-grid" id="provinceGrid">
+          <a class="province-card" data-province="Tehran" href="https://yarmahmoodi.com/namha/en/provinces/tehran/" target="_blank" rel="noopener noreferrer">
+            <span class="count">2,220</span>
+            <span>
+              <h3>Tehran Province</h3>
+              <span class="view">View names
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M5 12h14m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+            </span>
+          </a>
+
+          <a class="province-card" data-province="Alborz" href="https://yarmahmoodi.com/namha/en/provinces/alborz/" target="_blank" rel="noopener noreferrer">
+            <span class="count">1,510</span>
+            <span>
+              <h3>Alborz Province</h3>
+              <span class="view">View names
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M5 12h14m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+            </span>
+          </a>
+
+          <a class="province-card" data-province="Isfahan" href="https://yarmahmoodi.com/namha/en/provinces/isfahan/" target="_blank" rel="noopener noreferrer">
+            <span class="count">1,091</span>
+            <span>
+              <h3>Isfahan Province</h3>
+              <span class="view">View names
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M5 12h14m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+            </span>
+          </a>
+
+          <a class="province-card" data-province="West Azerbaijan" href="https://yarmahmoodi.com/namha/en/provinces/west-azerbaijan/" target="_blank" rel="noopener noreferrer">
+            <span class="count">871</span>
+            <span>
+              <h3>West Azerbaijan Province</h3>
+              <span class="view">View names
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M5 12h14m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+            </span>
+          </a>
+
+          <a class="province-card" data-province="Sistan and Baluchestan" href="https://yarmahmoodi.com/namha/en/provinces/sistan-and-baluchestan/" target="_blank" rel="noopener noreferrer">
+            <span class="count">824</span>
+            <span>
+              <h3>Sistan and Baluchestan Province</h3>
+              <span class="view">View names
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M5 12h14m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+            </span>
+          </a>
+
+          <a class="province-card" data-province="Razavi Khorasan" href="https://yarmahmoodi.com/namha/en/provinces/razavi-khorasan/" target="_blank" rel="noopener noreferrer">
+            <span class="count">668</span>
+            <span>
+              <h3>Razavi Khorasan Province</h3>
+              <span class="view">View names
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M5 12h14m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+            </span>
+          </a>
+
+          <a class="province-card" data-province="Fars" href="https://yarmahmoodi.com/namha/en/provinces/fars/" target="_blank" rel="noopener noreferrer">
+            <span class="count">571</span>
+            <span>
+              <h3>Fars Province</h3>
+              <span class="view">View names
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M5 12h14m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+            </span>
+          </a>
+
+          <a class="province-card" data-province="Khuzestan" href="https://yarmahmoodi.com/namha/en/provinces/khuzestan/" target="_blank" rel="noopener noreferrer">
+            <span class="count">546</span>
+            <span>
+              <h3>Khuzestan Province</h3>
+              <span class="view">View names
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M5 12h14m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+            </span>
+          </a>
+
+          <a class="province-card" data-province="Gilan" href="https://yarmahmoodi.com/namha/en/provinces/gilan/" target="_blank" rel="noopener noreferrer">
+            <span class="count">466</span>
+            <span>
+              <h3>Gilan Province</h3>
+              <span class="view">View names
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M5 12h14m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+            </span>
+          </a>
+
+          <div class="empty-message" id="emptyMessage">
+            No province matches that search.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="closing" id="about">
+      <div class="closing-inner">
+        <div>
+          <h2>A number can be disputed. A name must be remembered.</h2>
+          <p>
+            The original archive contains individual memorial records beyond this province index. Visit it to read the names and preserve their memory.
+          </p>
+        </div>
+
+        <a class="button button-primary" href="https://yarmahmoodi.com/namha/en/" target="_blank" rel="noopener noreferrer">
+          Enter Javid-Nam
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M14 5h5v5M19 5l-8 8M18 14v5H5V6h5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="#top">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M12 3C9.4 6.2 7.7 8.8 7.7 12.1a4.3 4.3 0 1 0 8.6 0C16.3 9.1 14.7 6.5 12 3Z" stroke="currentColor" stroke-width="1.5"/>
+              <path d="M12.1 10.1c-1.3 1.4-2 2.5-2 3.7a2 2 0 0 0 4 0c0-1.1-.7-2.3-2-3.7Z" fill="#D7AE62"/>
+            </svg>
+          </span>
+          <span>
+            <span class="brand-name">Javid-Nam</span>
+            <span class="brand-translation">Everlasting Names</span>
+          </span>
+        </a>
+
+        <p class="footer-description">
+          An independent presentation of links and contextual material supplied from the Javid-Nam memorial archive. Individual records remain on the original website.
+        </p>
+      </div>
+
+      <div>
+        <h3>Navigate</h3>
+        <div class="footer-links">
+          <a href="#context">Context</a>
+          <a href="#directory">Province directory</a>
+          <a href="#about">About the archive</a>
+        </div>
+      </div>
+
+      <div>
+        <h3>Original resource</h3>
+        <div class="footer-links">
+          <a href="https://yarmahmoodi.com/namha/en/" target="_blank" rel="noopener noreferrer">English archive</a>
+          <a href="https://yarmahmoodi.com/namha/en/provinces/tehran/" target="_blank" rel="noopener noreferrer">Tehran collection</a>
+          <a href="https://yarmahmoodi.com/namha/en/provinces/alborz/" target="_blank" rel="noopener noreferrer">Alborz collection</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="copyright">
+      <span>Created in remembrance of the Javid-Nam, the everlasting names.</span>
+      <span>Archive counts reflect the supplied source material.</span>
+    </div>
+  </footer>
+
+  <script>
+    const menuButton = document.getElementById("menuButton");
+    const navigation = document.getElementById("navigation");
+
+    menuButton.addEventListener("click", function () {
+      const isOpen = navigation.classList.toggle("open");
+      menuButton.setAttribute("aria-expanded", String(isOpen));
+      menuButton.setAttribute("aria-label", isOpen ? "Close navigation" : "Open navigation");
+    });
+
+    navigation.querySelectorAll("a").forEach(function (link) {
+      link.addEventListener("click", function () {
+        navigation.classList.remove("open");
+        menuButton.setAttribute("aria-expanded", "false");
+        menuButton.setAttribute("aria-label", "Open navigation");
+      });
+    });
+
+    const searchInput = document.getElementById("provinceSearch");
+    const provinceCards = Array.from(document.querySelectorAll(".province-card"));
+    const emptyMessage = document.getElementById("emptyMessage");
+
+    searchInput.addEventListener("input", function () {
+      const query = searchInput.value.trim().toLowerCase();
+      let visibleCount = 0;
+
+      provinceCards.forEach(function (card) {
+        const province = card.dataset.province.toLowerCase();
+        const isVisible = province.includes(query);
+        card.style.display = isVisible ? "flex" : "none";
+
+        if (isVisible) {
+          visibleCount += 1;
+        }
+      });
+
+      emptyMessage.style.display = visibleCount === 0 ? "block" : "none";
+    });
+  </script>
+</body>
+</html>
